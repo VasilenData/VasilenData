@@ -8,6 +8,11 @@ I build Python, SQL and dbt pipelines that keep numbers trustworthy when things 
 
 [Portfolio](https://vasilendata.github.io/) · [DE CV](https://vasilendata.github.io/vasilen-kanchev-cv.pdf) · [AE CV](https://vasilendata.github.io/vasilen-kanchev-cv-analytics.pdf) · [LinkedIn](https://www.linkedin.com/in/vasilenkanchev/) · [Email](mailto:vasilen.business@gmail.com)
 
+### Restatement Radar · find figures companies changed later
+Python/dbt/DuckDB pipeline over **25.8M values from every SEC 10-K and 10-Q** filed 2025 Q1 to 2026 Q3, with 0 rows dropped. It found **56,822 material changes at 4,101 companies**, such as DuPont's 2024 revenue recast after a spin-off. An incremental build matches a full rebuild row for row, output matches an independent Python check, and 92 of 100 sampled changes are confirmed by the SEC API.
+
+[View the result](https://vasilendata.github.io/restatement-radar/) · [Inspect the engineering](https://github.com/VasilenData/restatement-radar)
+
 ### Meterwork · explain a changed charge
 FastAPI/PostgreSQL usage billing. Late or corrected events regenerate statements that match independent SQL across **72 revisions and 24 synthetic accounts**; quotas hold across two workers, and a retry after a worker crash is never charged twice.
 
@@ -18,12 +23,7 @@ Dagster/dbt/DuckDB pipeline over **31.6M historical trips** (141 s full local ru
 
 [View the result](https://vasilendata.github.io/projects/nyc-taxi/) · [Inspect the engineering](https://github.com/VasilenData/nyc-taxi-data-platform)
 
-### Finance Mart · reproduce a financial close
-Python/DuckDB finance marts over **1.07M public invoice lines**, with **124 SQL-to-Excel checks**. Separate synthetic dbt models on DuckDB and PostgreSQL show late corrections and backfills matching full rebuilds, so a month-end close can be reproduced exactly.
-
-[View the result](https://vasilendata.github.io/ecommerce-finance-mart/explorer/) · [Inspect the engineering](https://github.com/VasilenData/ecommerce-finance-mart)
-
-[Run one focused proof per project](https://vasilendata.github.io/proof/) · [Professional case study](https://vasilendata.github.io/gosian/)
+[Run one focused proof per project](https://vasilendata.github.io/proof/) · [Finance Mart](https://github.com/VasilenData/ecommerce-finance-mart) · [Professional case study](https://vasilendata.github.io/gosian/)
 
 **New public-data study:** [NoticeBridge](https://github.com/VasilenData/noticebridge-data-platform) traces real TED procurement corrections through immutable notice history and a [read-only change explorer](https://vasilendata.github.io/noticebridge-data-platform/?notice=789562-2026#explorer). Dated public-data capture with tested interruption and recovery; operating history is still being established.
 
