@@ -19,7 +19,7 @@ Dagster/dbt/DuckDB pipeline over **31.6M historical trips** (141 s full local ru
 [View the result](https://vasilendata.github.io/projects/nyc-taxi/) · [Inspect the engineering](https://github.com/VasilenData/nyc-taxi-data-platform)
 
 ### Finance Mart · reproduce a financial close
-dbt revenue models on DuckDB and PostgreSQL over **1.07M public invoice lines**, with **124 SQL-to-Excel checks**. Late corrections and backfills match full rebuilds, so a month-end close can be reproduced exactly.
+Python/DuckDB finance marts over **1.07M public invoice lines**, with **124 SQL-to-Excel checks**. Separate synthetic dbt models on DuckDB and PostgreSQL show late corrections and backfills matching full rebuilds, so a month-end close can be reproduced exactly.
 
 [View the result](https://vasilendata.github.io/ecommerce-finance-mart/explorer/) · [Inspect the engineering](https://github.com/VasilenData/ecommerce-finance-mart)
 
