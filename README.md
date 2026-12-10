@@ -27,6 +27,8 @@ Dagster/dbt/DuckDB pipeline over **31.6M historical trips** (141 s full local ru
 
 **New public-data study:** [NoticeBridge](https://github.com/VasilenData/noticebridge-data-platform) traces real TED procurement corrections through immutable notice history and a [read-only change explorer](https://vasilendata.github.io/noticebridge-data-platform/?notice=789562-2026#explorer). Dated public-data capture with tested interruption and recovery; operating history is still being established.
 
+**Open source:** [merged pull request in dbt Labs' official docs](https://github.com/dbt-labs/docs.getdbt.com/pull/10310) documenting how dbt log timestamps differ in time zone and precision by log format.
+
 **Professional tools:** Python, SQL, dbt, PostgreSQL, AWS RDS, Docker, Tableau and Excel. **Also built with:** Dagster, DuckDB, Kafka, Spark, FastAPI, pytest and GitHub Actions.
 
 Project implementation and review are AI-assisted. Local/synthetic exercises and read-only demos are labelled; they do not imply production adoption or independent review.
