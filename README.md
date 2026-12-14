@@ -1,34 +1,32 @@
-[![Vasilen Kanchev — Data Engineer. Reliable data, explainable results.](assets/banner.svg)](https://vasilendata.github.io/)
+[![Vasilen Kanchev, Data Engineer: data systems with proof](assets/banner.svg)](https://vasilendata.github.io/)
 
-**Data Engineer & Analytics Engineer | Python, SQL, dbt, PostgreSQL, AWS | Reliable revenue & billing data pipelines**
+**Data Engineer & Analytics Engineer · Python, SQL, dbt, PostgreSQL, AWS · Porto, Portugal · EU citizen, open to remote**
 
-I build Python, SQL and dbt pipelines that keep numbers trustworthy when things go wrong: late data, retries, failed loads and corrections. At Gosian Media I built the daily cash-flow reporting system (in production since October 2026: 30+ spreadsheets into PostgreSQL on AWS RDS, 10+ hours of manual entry a week removed). After one year I was promoted to Chief Revenue Officer, where I lead 80+ staff and still own the data stack. I am looking for a dedicated Data Engineer or Analytics Engineer role.
+I build pipelines for numbers that change after they're reported: a chargeback that reverses a creator's earnings, a company that restates last year's revenue, a usage event that arrives late, a bad correction that must never reach a dashboard.
 
-**Porto, Portugal · EU citizen · Full-time remote roles with teams that hire in Portugal.**
+At Gosian Media I built the reporting app the whole agency runs on: earnings, chargebacks, PPV unlock rates, fan LTV, chatter pay and quotas for 140 creators on 6 platforms, refreshed every 8 hours. Python and dbt on PostgreSQL (AWS RDS, Docker) replaced 30+ spreadsheets and days of manual payroll. After a year I was promoted to Chief Revenue Officer (80+ staff), and I still own the data stack. Now looking for a dedicated Data Engineer or Analytics Engineer role.
 
-[Portfolio](https://vasilendata.github.io/) · [DE CV](https://vasilendata.github.io/vasilen-kanchev-cv.pdf) · [AE CV](https://vasilendata.github.io/vasilen-kanchev-cv-analytics.pdf) · [LinkedIn](https://www.linkedin.com/in/vasilenkanchev/) · [Email](mailto:vasilen.business@gmail.com)
+[Portfolio](https://vasilendata.github.io/) · [Data Engineer CV](https://vasilendata.github.io/vasilen-kanchev-cv.pdf) · [Analytics Engineer CV](https://vasilendata.github.io/vasilen-kanchev-cv-analytics.pdf) · [LinkedIn](https://www.linkedin.com/in/vasilenkanchev/) · [Email](mailto:vasilen.business@gmail.com)
 
-### Restatement Radar · find figures companies changed later
-Python/dbt/DuckDB pipeline over **25.8M values from every SEC 10-K and 10-Q** filed 2025 Q1 to 2026 Q3, with 0 rows dropped. It found **56,822 material changes at 4,101 companies**, such as DuPont's 2024 revenue recast after a spin-off. An incremental build matches a full rebuild row for row, output matches an independent Python check, and 92 of 100 sampled changes are confirmed by the SEC API.
+### Restatement Radar · which figures did companies change after reporting them?
+dbt/DuckDB pipeline over **25.8M values from every SEC 10-K and 10-Q** filed 2025 Q1 to 2026 Q3, with 0 rows dropped. It finds **56,822 material changes at 4,101 companies**, such as DuPont's 2024 revenue recast after a spin-off. A weekly rebuild publishes only if 5 quality gates pass, the SEC API confirms 92 of 100 sampled changes, and a re-run in BigQuery's free sandbox matches DuckDB on all 15 checks.
 
-[View the result](https://vasilendata.github.io/restatement-radar/) · [Inspect the engineering](https://github.com/VasilenData/restatement-radar)
+[Explore the changes](https://vasilendata.github.io/restatement-radar/) · [Code](https://github.com/VasilenData/restatement-radar)
 
-### Meterwork · explain a changed charge
-FastAPI/PostgreSQL usage billing. Late or corrected events regenerate statements that match independent SQL across **72 revisions and 24 synthetic accounts**; quotas hold across two workers, and a retry after a worker crash is never charged twice.
+### Meterwork · why did this charge change?
+FastAPI/PostgreSQL usage-billing API, **live on Render + Neon free tiers** with synthetic accounts. Late or corrected events regenerate statements that match independent SQL across **72 revisions and 24 accounts**, and a retry after a worker crash is never charged twice. Connection pooling lifted a 120 req/s ceiling to 320; load shedding held p95 at 44 ms at 480 req/s.
 
-[View the result](https://vasilendata.github.io/usage-metering-platform/#reconciliation) · [Inspect the engineering](https://github.com/VasilenData/usage-metering-platform)
+[Try it live](https://meterwork.onrender.com/) (the first visit can take a minute to wake) · [See the reconciliation](https://vasilendata.github.io/usage-metering-platform/#reconciliation) · [Code](https://github.com/VasilenData/usage-metering-platform)
 
-### NYC Taxi · preserve valid reporting after failure
-Dagster/dbt/DuckDB pipeline over **31.6M historical trips** (141 s full local run). Eight reporting tables publish in one validated transaction, so a failed load keeps the last good release; **246 tests**. A 24-day scheduled replay [measured GitHub's scheduler lag](https://github.com/VasilenData/nyc-taxi-data-platform/blob/main/docs/OPERATING_HISTORY.md). AWS remains undeployed.
+### NYC Taxi · keep the last good report when a load fails
+Dagster/dbt/DuckDB pipeline over **31.6M historical trips**. Eight reporting views switch to a validated release in one transaction, so a failed load keeps the last good one; publication fell from 11.4 s to 0.35 s (median of 3 runs). **259 tests.** A 30-day scheduled replay caught GitHub's cron launching runs a median 9.2 h late, so the checker now tells scheduler delay apart from pipeline failure.
 
-[View the result](https://vasilendata.github.io/projects/nyc-taxi/) · [Inspect the engineering](https://github.com/VasilenData/nyc-taxi-data-platform)
+[Results](https://vasilendata.github.io/projects/nyc-taxi/) · [Code](https://github.com/VasilenData/nyc-taxi-data-platform) · [Operating history](https://github.com/VasilenData/nyc-taxi-data-platform/blob/main/docs/OPERATING_HISTORY.md)
 
-[Run one focused proof per project](https://vasilendata.github.io/proof/) · [Finance Mart](https://github.com/VasilenData/ecommerce-finance-mart) · [Professional case study](https://vasilendata.github.io/gosian/)
+**More:** [run one proof per project](https://vasilendata.github.io/proof/) · [Gosian case study](https://vasilendata.github.io/gosian/) · [NoticeBridge](https://github.com/VasilenData/noticebridge-data-platform) (EU procurement notice corrections) · [Finance Mart](https://github.com/VasilenData/ecommerce-finance-mart)
 
-**New public-data study:** [NoticeBridge](https://github.com/VasilenData/noticebridge-data-platform) traces real TED procurement corrections through immutable notice history and a [read-only change explorer](https://vasilendata.github.io/noticebridge-data-platform/?notice=789562-2026#explorer). Dated public-data capture with tested interruption and recovery; operating history is still being established.
+**Open source:** [merged pull request in dbt Labs' official docs](https://github.com/dbt-labs/docs.getdbt.com/pull/10310) on how dbt log timestamps differ in time zone and precision by log format.
 
-**Open source:** [merged pull request in dbt Labs' official docs](https://github.com/dbt-labs/docs.getdbt.com/pull/10310) documenting how dbt log timestamps differ in time zone and precision by log format.
+**Tools:** Python, SQL, dbt, PostgreSQL, AWS RDS, Docker, Tableau, Excel. **Also built with:** BigQuery, Dagster, DuckDB, Kafka, Spark, FastAPI, pytest, GitHub Actions.
 
-**Professional tools:** Python, SQL, dbt, PostgreSQL, AWS RDS, Docker, Tableau and Excel. **Also built with:** Dagster, DuckDB, Kafka, Spark, FastAPI, pytest and GitHub Actions.
-
-Project implementation and review are AI-assisted. Local/synthetic exercises and read-only demos are labelled; they do not imply production adoption or independent review.
+<sub>Project code is AI-assisted and uses public or synthetic data. Demos and free-tier services are labelled and do not imply production use.</sub>
