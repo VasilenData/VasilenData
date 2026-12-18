@@ -9,7 +9,7 @@ At Gosian Media I built the reporting app the whole agency runs on: earnings, ch
 [Portfolio](https://vasilendata.github.io/) · [Data Engineer CV](https://vasilendata.github.io/vasilen-kanchev-cv.pdf) · [Analytics Engineer CV](https://vasilendata.github.io/vasilen-kanchev-cv-analytics.pdf) · [LinkedIn](https://www.linkedin.com/in/vasilenkanchev/) · [Email](mailto:vasilen.business@gmail.com)
 
 ### Restatement Radar · which figures did companies change after reporting them?
-dbt/DuckDB pipeline over **25.8M values from every SEC 10-K and 10-Q** filed 2025 Q1 to 2026 Q3, with 0 rows dropped. It finds **56,822 changes of 0.5% or more at 4,101 companies**, such as DuPont's 2024 revenue recast after a spin-off. Each fact keeps every reported version; the incremental build matches a full rebuild over 7.4M rows. A weekly rebuild publishes only if 5 quality gates pass, the SEC API confirms 92 of 100 sampled changes, and a re-run in BigQuery's free sandbox matches DuckDB on all 15 checks.
+dbt/DuckDB pipeline over **25.8M values from every SEC 10-K and 10-Q** filed 2025 Q1 to 2026 Q3, with 0 rows dropped. It finds **56,822 changes of 0.5% or more at 4,101 companies**, such as DuPont's 2024 revenue recast after a spin-off. Each fact keeps every reported version; the incremental build matches a full rebuild over 7.4M rows. A weekly rebuild publishes only if 5 quality gates pass, the SEC API confirms 92 of 100 sampled changes, and the same dbt project, built on a Snowflake free trial from all 25.8M raw rows, matches DuckDB on all 16 checks, row fingerprints included (a BigQuery port matches on 15 of 15).
 
 [Explore the changes](https://vasilendata.github.io/restatement-radar/) · [Code](https://github.com/VasilenData/restatement-radar) · [Data model](https://github.com/VasilenData/restatement-radar/blob/main/docs/DATA_MODEL.md) · [Write-up](https://vasilendata.github.io/writing/restatements/)
 
@@ -32,6 +32,6 @@ Dagster/dbt/DuckDB pipeline over **31.6M historical trips**. Eight reporting vie
 
 **Open source:** [merged pull request in dbt Labs' official docs](https://github.com/dbt-labs/docs.getdbt.com/pull/10310) on how dbt log timestamps differ in time zone and precision by log format.
 
-**Tools:** SQL, Python, dbt, data modeling, data quality testing, PostgreSQL, AWS RDS, Docker, Tableau, Excel. **Also built with:** BigQuery, Dagster, DuckDB, Kafka, Spark, FastAPI, pytest, GitHub Actions.
+**Tools:** SQL, Python, dbt, data modeling, data quality testing, PostgreSQL, AWS RDS, Docker, Tableau, Excel. **Also built with:** Snowflake (free trial), BigQuery (sandbox), Dagster, DuckDB, Kafka, Spark, FastAPI, pytest, GitHub Actions.
 
 <sub>Project code is AI-assisted and uses public or synthetic data. Demos and free-tier services are labelled and do not imply production use.</sub>
