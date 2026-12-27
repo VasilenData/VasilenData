@@ -10,7 +10,7 @@ I build pipelines for financial numbers that change after they're reported. At G
 |---|---|---|
 | **Restatement Radar** | 56,822 SEC figures companies changed after reporting, found in 25.8M values. The incremental build matches a full rebuild, and the same dbt project matches DuckDB on Snowflake (16 of 16 checks). | [Explore](https://vasilendata.github.io/restatement-radar/) · [Code](https://github.com/VasilenData/restatement-radar) |
 | **Meterwork** | Usage-billing API, live on Render + Neon free tiers. A retried request is never charged twice, and a connection pool lifted capacity from 120 to 320 requests/s. | [Live](https://meterwork.onrender.com/) · [Code](https://github.com/VasilenData/usage-metering-platform) |
-| **NYC Taxi** | 31.6M trips. A failed load keeps the last good report, and a 30-day replay showed GitHub's scheduler, not the pipeline, caused the missed deadlines. | [Results](https://vasilendata.github.io/projects/nyc-taxi/) · [Code](https://github.com/VasilenData/nyc-taxi-data-platform) |
+| **Wikipedia Streaming** | Kafka and Spark join live Wikipedia edits to revert tags that arrive later. A 90-minute live run, with Spark killed mid-stream and restarted, matched 356 reverts, the same rows a batch recheck of the raw archive finds. | [Results](https://vasilendata.github.io/projects/wiki-reverts/) · [Code](https://github.com/VasilenData/wiki-stream-lakehouse) |
 
 **Writing:** [GitHub ran my pipeline 28% of the time](https://vasilendata.github.io/writing/github-scheduler/) · [56,822 numbers companies changed after reporting](https://vasilendata.github.io/writing/restatements/) · [Why my billing API stalled at 120 requests a second](https://vasilendata.github.io/writing/billing-api-capacity/)
 
