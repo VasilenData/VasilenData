@@ -16,6 +16,6 @@ I build pipelines for financial numbers that change after they're reported. At G
 
 **Writing:** [GitHub ran my pipeline 28% of the time](https://vasilendata.github.io/writing/github-scheduler/) · [56,822 numbers companies changed after reporting](https://vasilendata.github.io/writing/restatements/) · [Why my billing API stalled at 120 requests a second](https://vasilendata.github.io/writing/billing-api-capacity/)
 
-**Open source:** [merged pull request in dbt Labs' official docs](https://github.com/dbt-labs/docs.getdbt.com/pull/10310)
+**Open source:** [merged pull request in dbt Labs' official docs](https://github.com/dbt-labs/docs.getdbt.com/pull/10310) · [dbt-utils pull request adding equal_rowcount tests](https://github.com/dbt-labs/dbt-utils/pull/1270), in review
 
 <sub>Project code is AI-assisted and uses public or synthetic data. Free-tier demos are labelled and do not imply production use.</sub>
