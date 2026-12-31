@@ -18,4 +18,4 @@ I build pipelines for financial numbers that change after they're reported. At G
 
 **Open source:** [merged pull request in dbt Labs' official docs](https://github.com/dbt-labs/docs.getdbt.com/pull/10310) · [dbt-utils pull request adding equal_rowcount tests](https://github.com/dbt-labs/dbt-utils/pull/1270), in review
 
-<sub>Project code is AI-assisted and uses public or synthetic data. Free-tier demos are labelled and do not imply production use.</sub>
+<sub>Project code is AI-assisted and uses public or synthetic data. Free-tier demos are labeled and do not imply production use.</sub>
